@@ -1,51 +1,53 @@
---CREATE SCHEMA if not EXISTS silver;--
+CREATE SCHEMA IF NOT EXISTS silver;
 
-CREATE VIEW silver.stg_users AS
+CREATE OR REPLACE VIEW silver.stg_users AS
 SELECT
     TRIM(id)::INT AS user_id,
     TRIM(age)::INT AS age,
-    UPPER(TRIM(geder))::INT AS gender,
+    UPPER(TRIM(gender)) AS gender,
     TRIM(occupation_id)::INT AS occupation_id,
-    TRIM(zip_code)::INT AS zip_code,
+    TRIM(zip_code) AS zip_code
 FROM bronze.users;
 
-CREATE VIEW sileve.stg_movies AS
+CREATE OR REPLACE VIEW silver.stg_movies AS
 SELECT
     TRIM(id)::INT AS movie_id,
-    TRIM(title)::INT AS title,
-    TRIM(release_year)::INT AS release_year,
+    TRIM(title) AS title,
+    TRIM(release_year)::INT AS release_year
 FROM bronze.movies;
 
-CREATE VIEW sileve.stg_ratings AS
+CREATE OR REPLACE VIEW silver.stg_ratings AS
 SELECT
     TRIM(id)::INT AS rating_id,
     TRIM(user_id)::INT AS user_id,
     TRIM(movie_id)::INT AS movie_id,
     TRIM(rating)::NUMERIC(2,1) AS rating,
-    TRIM(rated_at)::TIMESTAMP AS rated_at,
-    
+    TRIM(rated_at)::TIMESTAMP AS rated_at
 FROM bronze.ratings;
 
-CREATE VIEW sileve.stg_age_group AS
+CREATE OR REPLACE VIEW silver.stg_age_group AS
 SELECT
     TRIM(id)::INT AS age_group_id,
-    TRIM(user_id)::INT AS user_id,
-    
+    TRIM(name) AS name
 FROM bronze.age_group;
 
-CREATE VIEW sileve.stg_genres AS
+CREATE OR REPLACE VIEW silver.stg_genres AS
 SELECT
     TRIM(id)::INT AS genre_id,
-    TRIM(name)::INT AS name,
-    
-FROM bronze.genre;
+    TRIM(name) AS name
+FROM bronze.genres;
 
-CREATE VIEW sileve.stg_genres_movies AS
+CREATE OR REPLACE VIEW silver.stg_genres_movies AS
 SELECT
-    TRIM(id)::INT AS genre_moveie_id,
+    TRIM(id)::INT AS genre_movie_id,
     TRIM(movie_id)::INT AS movie_id,
-    TRIM(name)::INT AS name,
-    
-FROM bronze.age_group;
+    TRIM(genre_id)::INT AS genre_id
+FROM bronze.genres_movies;
 
-SELECT * FROM silver.stg_movies ORDER BY movie_id limit 10
+CREATE OR REPLACE VIEW silver.stg_occupations AS
+SELECT
+    TRIM(id)::INT AS occupation_id,
+    TRIM(name) AS name
+FROM bronze.occupations;
+
+SELECT * FROM silver.stg_movies ORDER BY movie_id LIMIT 10;
