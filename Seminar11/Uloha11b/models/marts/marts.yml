@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_book
+    columns:
+      - name: isbn
+        tests: [not_null, unique]
+  - name: dim_occupation
+    columns:
+      - name: occupation_id
+        tests: [not_null, unique]
+  - name: dim_education
+    columns:
+      - name: education_id
+        tests: [not_null, unique]
+  - name: dim_user
+    columns:
+      - name: user_key
+        tests: [not_null, unique]
+      - name: user_id
+        tests: [not_null]
+      - name: occupation_id
+        tests:
+          - relationships:
+              to: ref('dim_occupation')
+              field: occupation_id
+      - name: education_id
+        tests:
+          - relationships:
+              to: ref('dim_education')
+              field: education_id
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [not_null, unique]
+  - name: dim_time
+    columns:
+      - name: time_key
+        tests: [not_null, unique]
+  - name: fact_rating
+    columns:
+      - name: rating_id
+        tests: [not_null, unique]
+      - name: isbn
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_book')
+              field: isbn
+      - name: user_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_user')
+              field: user_key
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: time_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_time')
+              field: time_key

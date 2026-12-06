@@ -1,0 +1,30 @@
+name: amazonbooks_dbt
+version: '1.0.0'
+config-version: 2
+profile: amazonbooks_dbt
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  bronze_schema: bronze
+
+models:
+  amazonbooks_dbt:
+    staging:
+      +materialized: view
+      +schema: silver
+    marts:
+      +materialized: table
+      +schema: gold
+    reporting:
+      +materialized: table
+      +schema: reporting

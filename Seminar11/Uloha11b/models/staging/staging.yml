@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: stg_books
+    columns:
+      - name: isbn
+        tests: [not_null, unique]
+      - name: title
+        tests: [not_null]
+
+  - name: stg_users
+    columns:
+      - name: user_id
+        tests: [not_null, unique]
+      - name: gender
+        tests:
+          - accepted_values:
+              values: ['Male', 'Female']
+      - name: occupation_id
+        tests:
+          - relationships:
+              to: ref('stg_occupations')
+              field: occupation_id
+      - name: education_id
+        tests:
+          - relationships:
+              to: ref('stg_education_levels')
+              field: education_id
+
+  - name: stg_ratings
+    columns:
+      - name: rating_id
+        tests: [not_null, unique]
+      - name: isbn
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_books')
+              field: isbn
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+      - name: rating
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+              quote: false
+      - name: rated_at
+        tests: [not_null]
+
+  - name: stg_occupations
+    columns:
+      - name: occupation_id
+        tests: [not_null, unique]
+
+  - name: stg_education_levels
+    columns:
+      - name: education_id
+        tests: [not_null, unique]

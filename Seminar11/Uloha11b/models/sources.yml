@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: "{{ var('bronze_schema') }}"
+    tables:
+      - name: books
+      - name: users
+      - name: ratings
+      - name: occupations
+      - name: education_levels

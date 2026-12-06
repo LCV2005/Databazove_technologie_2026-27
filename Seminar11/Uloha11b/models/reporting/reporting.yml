@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: report_ratings_by_year
+    columns:
+      - name: year_number
+        tests: [not_null, unique]
+      - name: rating_count
+        tests: [not_null]
+  - name: report_top_books
+    columns:
+      - name: isbn
+        tests: [not_null, unique]
+      - name: rating_count
+        tests: [not_null]
+  - name: report_rating_by_education
+    columns:
+      - name: education_name
+        tests: [not_null, unique]
+      - name: average_rating
+        tests: [not_null]
