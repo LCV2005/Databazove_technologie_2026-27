@@ -1,6 +1,7 @@
-name: movielens_dbt
+name: northwind_dbt
 version: '1.0.0'
-profile: movielens_dbt
+config-version: 2
+profile: northwind_dbt
 
 model-paths: ["models"]
 analysis-paths: ["analyses"]
@@ -13,11 +14,11 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
-vars:  # pomocna premenna pre bronze schemu
+vars:
   bronze_schema: bronze
 
 models:
-  movielens_dbt:
+  northwind_dbt:
     staging:
       +materialized: view
       +schema: silver
@@ -25,5 +26,5 @@ models:
       +materialized: table
       +schema: gold
     reporting:
-      +materialized: view
+      +materialized: table
       +schema: reporting
