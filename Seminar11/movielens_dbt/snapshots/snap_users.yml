@@ -1,0 +1,11 @@
+snapshots:
+  - name: snap_users
+    relation: ref('stg_users')
+    config:
+      schema: history
+      unique_key: user_id
+      strategy: check
+      check_cols:
+        - age
+        - occupation_id
+        - zip_code

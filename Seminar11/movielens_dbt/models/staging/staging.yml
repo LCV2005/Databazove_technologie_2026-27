@@ -1,0 +1,120 @@
+models:
+  - name: stg_age_group
+    columns:
+      - name: age_group_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_genres
+    columns:
+      - name: genre_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_genres_movies
+    columns:
+      - name: genre_movie_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: movie_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: movie_id
+
+      - name: genre_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_genres')
+                field: genre_id
+
+  - name: stg_movies
+    columns:
+      - name: movie_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: title
+        data_tests:
+          - not_null
+
+  - name: stg_occupations
+    columns:
+      - name: occupation_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_ratings
+    columns:
+      - name: rating_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+
+      - name: movie_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: movie_id
+
+      - name: rating
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: rated_at
+        data_tests:
+          - not_null
+
+  - name: stg_users
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: age
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_age_group')
+                field: age_group_id
+
+      - name: gender
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['M', 'F']
+
+      - name: occupation_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_occupations')
+                field: occupation_id
